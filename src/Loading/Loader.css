@@ -1,0 +1,23 @@
+*{
+    padding : 0px;
+    margin : 0px;
+}
+.Loading-container{
+    height : 100vh;
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    flex-direction : column;
+}
+.spinner{
+    height : 100px;
+    width : 100px;
+    border-radius : 50%;
+    border : 8px solid grey;
+    border-top : 8px solid black;
+    animation : spin 3s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

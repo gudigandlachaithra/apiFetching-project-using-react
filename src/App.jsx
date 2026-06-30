@@ -1,12 +1,20 @@
 import React,{useEffect,useState} from 'react';
+import Loader from './Loading/Loader';
 import './App.css';
 
 const App = () => {
   const [products,setProducts] = useState([]);
+  const [error,setError] = useState("");
+  const [loading,setLoad] = useState(true);
   useEffect(()=>{
     fetch("https://fakestoreapi.com/products")
     .then((res)=>res.json())
-    .then((data)=>setProducts(data));
+    .then((data)=>{setProducts(data) 
+     setLoad(false)})
+    .catch(()=>{
+      setLoad(false)
+      setError("Please try after sometime.")
+  });
   },[])
   return (
     <div>
@@ -23,7 +31,9 @@ const App = () => {
                 </div>
               ))
             }
+            <h1>{error}</h1>
         </div>
+        <div>{loading && <Loader/>}</div>
       </div>
     </div>
   )
